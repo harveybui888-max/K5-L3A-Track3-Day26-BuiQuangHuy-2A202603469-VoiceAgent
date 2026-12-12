@@ -28,6 +28,7 @@ flowchart LR
 | TTS | OpenAI `gpt-realtime-2.1-mini`, voice `marin` | speed `1.0`; hướng dẫn tiếng Việt | Cấu hình mặc định để trả lời bằng âm thanh. Chưa xác minh bằng phiên chạy của bài nộp. |
 | VAD / turn-taking | Silero VAD | stop `0.2s`, confidence `0.7`, interruptions `true` | Giữ mặc định starter kit để có điểm bắt đầu tái lập; cần thử với giọng nói và môi trường thực. |
 | Knowledge base | 20 mục hướng dẫn, tự biên soạn cho lab; không phải chính sách chính thức của trường | `KB_TOP_K=3`, `KB_MIN_SCORE=0.2` | Giữ phạm vi an toàn, chuyển câu hỏi cá nhân sang cổng chính thức. |
+| Latency observer | `TurnLatencyObserver` trong `src/voice_agent/latency.py` | `UserStoppedSpeakingFrame` → `BotStartedSpeakingFrame` | Ghi latency đến âm thanh đầu tiên thật, không đo thời gian kết thúc lượt. |
 
 ## 3. Grounding và an toàn
 

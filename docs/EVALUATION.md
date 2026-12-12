@@ -59,3 +59,33 @@ Thời gian từ lúc chốt lượt người dùng đến khi lượt bot kết
 1. **Nhận dạng câu hỏi tài liệu học thuật không ổn định:** transcript có ký tự lạ và câu tiếng nước ngoài; khi người dùng lặp lại câu, agent từ chối. Chưa thể phân biệt lỗi STT với retrieval nếu không có audio đối chiếu và tool score. Nên nói lại trong môi trường yên tĩnh và kiểm tra `voice-agent ask "tìm tài liệu học thuật bằng cách nào"`.
 2. **Turn-taking:** log ghi nhận assistant turn bị `interrupted=true` và có lượt người dùng mới. Đây là bằng chứng sự kiện ngắt lời được ghi nhận, nhưng không đo được độ trễ dừng âm thanh.
 3. **Latency:** logger chỉ ghi timestamp khi lượt kết thúc, không ghi thời điểm phát âm thanh đầu tiên. Ba bộ số hiện có là thời gian hoàn tất lượt, không phải TTFB; cần bấm giờ tiếng đầu tiên hoặc bổ sung metric khi chạy lại.
+
+## 5. Bài nâng cao C — đo latency tự động
+
+Đã bổ sung `TurnLatencyObserver` vào pipeline Pipecat. Observer theo dõi
+`UserStoppedSpeakingFrame` và `BotStartedSpeakingFrame`, ghi từng giá trị
+`latency_secs` vào transcript JSONL bằng event `latency`.
+
+Chạy tổng hợp sau một hoặc nhiều phiên:
+
+```text
+voice-agent latency logs/transcript-*.jsonl
+```
+
+Lệnh in số lượt, latency trung bình, p50 và p90. Đây là metric
+user-stop → bot-start, tương ứng thời gian bot phát âm thanh đầu tiên.
+Chưa có số runtime mới trong workspace, nên không coi các con số ba cấu hình
+cũ ở phần trên là TTFB. Khi chạy phiên thật, dùng output của lệnh `latency`
+để cập nhật bảng cấu hình thay vì bấm giờ thủ công.
+
+### Số liệu trước/sau
+
+| Chỉ số | Trước | Sau |
+| --- | ---: | ---: |
+| Bộ eval retrieval | 22/22 (100%) | 23/23 (100%) |
+| Câu "tìm tài liệu học thuật bằng cách nào" | Chưa có trong eval | Đạt đúng mục tài liệu học thuật |
+| Test tự động tổng | 53 passed | 56 passed |
+
+Bổ sung heading/alias và câu eval giúp câu paraphrase tài liệu học thuật
+được đo lặp lại thay vì chỉ quan sát ở một transcript; metric latency thực
+vẫn cần chạy phiên thoại mới vì dữ liệu transcript cũ không ghi âm thanh đầu tiên.

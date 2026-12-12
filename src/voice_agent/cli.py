@@ -11,6 +11,7 @@ import sys
 from .config import PROJECT_ROOT, ConfigError, load_config
 from .evaluation import accuracy, load_cases, run_eval
 from .knowledge import KnowledgeBase
+from .latency import latency_summary
 from .tools import search_knowledge
 
 EVAL_PATH = PROJECT_ROOT / "eval" / "questions.json"
@@ -198,6 +199,19 @@ def cmd_submission_check(args: argparse.Namespace) -> int:
     return 0 if not failed else 1
 
 
+def cmd_latency(args: argparse.Namespace) -> int:
+    summary = latency_summary(args.paths)
+    if summary["count"] == 0:
+        print("Chưa có record latency trong transcript.")
+        return 1
+    print(
+        f"Latency user-stop -> bot-start: "
+        f"count={summary['count']}, average={summary['average']}s, "
+        f"p50={summary['p50']}s, p90={summary['p90']}s"
+    )
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(prog="voice-agent", description="Day 26 Voice Agent hỏi đáp")
     sub = parser.add_subparsers(dest="command", required=True)
@@ -222,6 +236,9 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("submission-check", help="Checklist trước khi nộp bài").set_defaults(
         func=cmd_submission_check
     )
+    latency = sub.add_parser("latency", help="Tổng hợp latency tự động từ transcript JSONL")
+    latency.add_argument("paths", nargs="+")
+    latency.set_defaults(func=cmd_latency)
     return parser
 
 

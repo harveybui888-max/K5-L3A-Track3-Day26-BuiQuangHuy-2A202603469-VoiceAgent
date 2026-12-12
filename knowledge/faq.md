@@ -32,7 +32,7 @@ Kiểm tra thiết bị đã kết nối đúng mạng được hướng dẫn t
 ## Không đăng nhập được hệ thống học tập thì xử lý thế nào?
 Kiểm tra tài khoản, kết nối mạng và thông báo bảo trì của hệ thống. Nếu lỗi vẫn còn, ghi lại tên hệ thống cùng thời điểm gặp lỗi rồi gửi yêu cầu đến bộ phận hỗ trợ công nghệ thông tin; không chia sẻ mật khẩu.
 
-## Tìm paper và sách chuyên ngành như thế nào?
+## Tìm tài liệu học thuật, paper và sách chuyên ngành như thế nào?
 Bắt đầu từ thư viện điện tử hoặc các cơ sở dữ liệu mà trường cung cấp qua cổng thư viện. Dùng từ khoá chủ đề và kiểm tra quyền truy cập bằng tài khoản trường; thủ thư có thể hướng dẫn cách tìm nguồn phù hợp.
 
 ## Mượn sách hoặc tài liệu thư viện cần gì?
