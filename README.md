@@ -1,4 +1,6 @@
-# Day 26 — Multimodal 2: Voice Agent hỏi đáp
+# Day 26 — Voice Agent hỏi đáp: Trợ lý thông tin sinh viên
+
+Domain của bài làm là hướng dẫn tổng quát về dịch vụ sinh viên VinUni. Knowledge base trong repo là tài liệu lab do người làm biên soạn, không phải chính sách chính thức; với thông tin cá nhân hoặc thay đổi theo học kỳ, agent hướng người dùng tới kênh chính thức của trường.
 
 Track 3A / 3B · Voice model & agent
 
@@ -101,7 +103,9 @@ Copy-Item .env.example .env
 
 Nếu PowerShell chặn `Activate.ps1`, chạy `Set-ExecutionPolicy -Scope Process RemoteSigned` rồi kích hoạt lại.
 
-Mở `.env`, thay `OPENAI_API_KEY=sk-replace_me` bằng key thật. Các giá trị khác giữ mặc định.
+Mở `.env`, điền API key cho các provider đã chọn. Với LLM qua OpenRouter, xem mẫu
+`.env.openrouter.example` và đặt `OPENROUTER_API_KEY`, `LLM_BASE_URL`, `LLM_MODEL`.
+STT và TTS vẫn đang dùng OpenAI theo mặc định, nên cần `OPENAI_API_KEY` riêng cho hai dịch vụ đó.
 
 Kiểm tra:
 

@@ -1,34 +1,63 @@
-# Knowledge base mẫu — Voice Agent cơ bản
+# Hướng dẫn sử dụng dịch vụ sinh viên VinUniversity
 
-Mỗi mục bắt đầu bằng "## Câu hỏi". Phần bên dưới là câu trả lời mà agent được phép dùng.
-Học viên thay file này bằng tài liệu của domain mình chọn (tối thiểu 15 mục).
+Phạm vi: thông tin hướng dẫn tổng quát cho sinh viên về các dịch vụ học tập, thư viện và hỗ trợ trong khuôn viên. Tài liệu này là knowledge base minh hoạ do nhóm biên soạn, không thay thế thông báo chính thức của trường. Không chứa lịch học, số điện thoại hay chính sách cá nhân cần tra cứu trực tiếp.
 
-## Voice agent là gì?
-Voice agent là hệ thống trò chuyện bằng giọng nói: nghe người dùng nói, hiểu ý định, có thể gọi công cụ để lấy thông tin, rồi trả lời lại bằng giọng nói theo thời gian thực.
+## Sinh viên cần dùng kênh nào để hỏi thông tin chính thức?
+Hãy kiểm tra cổng thông tin sinh viên và các thông báo chính thức của VinUniversity. Nếu nội dung liên quan đến hồ sơ cá nhân hoặc chưa có trong tài liệu này, liên hệ bộ phận phụ trách được nêu trên cổng thông tin. Trợ lý này chỉ trả lời các hướng dẫn có trong knowledge base.
 
-## Pipeline cascade STT LLM TTS hoạt động như thế nào?
-Pipeline cascade gồm ba bước nối tiếp. Speech-to-Text chuyển giọng nói thành văn bản, mô hình ngôn ngữ LLM đọc văn bản và tạo câu trả lời, sau đó Text-to-Speech đọc câu trả lời thành giọng nói. Ưu điểm là dễ thay từng thành phần và dễ debug.
+## Muốn xem thời khóa biểu thì vào đâu?
+Sinh viên xem thời khóa biểu trên cổng thông tin sinh viên bằng tài khoản cá nhân. Nếu lịch chưa hiển thị hoặc có xung đột, liên hệ bộ phận học vụ qua kênh hỗ trợ chính thức.
 
-## Speech-to-Text STT là gì?
-Speech-to-Text, hay nhận dạng giọng nói, là mô hình chuyển âm thanh thành văn bản. Ví dụ Whisper, GPT-4o Transcribe hoặc Deepgram Nova. Chất lượng STT ảnh hưởng trực tiếp tới việc agent hiểu đúng câu hỏi.
+## Tra cứu điểm học tập trên hệ thống nào?
+Đăng nhập cổng thông tin sinh viên để xem kết quả học tập được công bố. Nếu điểm chưa chính xác hoặc chưa được cập nhật, liên hệ giảng viên phụ trách hoặc bộ phận học vụ theo hướng dẫn chính thức.
 
-## Text-to-Speech TTS là gì?
-Text-to-Speech là mô hình tổng hợp giọng nói từ văn bản. Có thể chỉnh giọng đọc, tốc độ và phong cách. TTS dạng streaming giúp phát âm thanh ngay khi có câu đầu tiên, giảm thời gian chờ.
+## Làm sao biết hạn đăng ký môn học?
+Theo dõi lịch học vụ và thông báo trên cổng thông tin sinh viên. Thời hạn có thể thay đổi theo học kỳ và chương trình, nên cần xác nhận trong thông báo hiện hành.
 
-## VAD phát hiện giọng nói là gì?
-VAD, viết tắt của Voice Activity Detection, xác định lúc nào người dùng đang nói và lúc nào im lặng. Dự án này dùng Silero VAD. Tham số stop secs quyết định im lặng bao lâu thì coi là người dùng đã nói xong.
+## Muốn đổi hoặc huỷ đăng ký môn học thì làm gì?
+Thực hiện trong thời gian điều chỉnh đăng ký được công bố trên cổng thông tin. Kiểm tra điều kiện học phần và xác nhận thay đổi đã được ghi nhận; nếu hệ thống không cho thao tác, liên hệ bộ phận học vụ.
 
-## Độ trễ latency trong voice agent là gì?
-Độ trễ là khoảng thời gian từ lúc người dùng ngừng nói đến lúc nghe được âm thanh đầu tiên của bot. Hội thoại tự nhiên cần độ trễ dưới khoảng một giây. Độ trễ gồm thời gian chờ VAD, STT, thời gian ra token đầu tiên của LLM và thời gian ra âm thanh đầu tiên của TTS.
+## Xin giấy xác nhận sinh viên ở đâu?
+Gửi yêu cầu theo quy trình dịch vụ sinh viên được công bố trên cổng thông tin. Chọn loại giấy xác nhận cần cấp và kiểm tra hướng dẫn về thời gian xử lý trước khi gửi.
 
-## Làm sao để giảm độ trễ?
-Có thể giảm stop secs của VAD, chọn model LLM nhỏ và nhanh, giới hạn số token trả lời, dùng TTS streaming và đặt server gần người dùng. Đổi lại, stop secs quá nhỏ sẽ dễ cắt ngang khi người dùng ngập ngừng.
+## Cập nhật địa chỉ hoặc thông tin cá nhân như thế nào?
+Dùng chức năng hồ sơ trên cổng thông tin nếu thông tin đó cho phép tự cập nhật. Với dữ liệu định danh hoặc trường thông tin bị khoá, liên hệ bộ phận dịch vụ sinh viên qua kênh chính thức để được hướng dẫn.
 
-## Barge-in hay ngắt lời là gì?
-Barge-in là khả năng người dùng nói chen ngang khi bot đang nói. Khi phát hiện người dùng nói, bot dừng phát âm thanh và lắng nghe câu mới. Trong dự án này bật tắt bằng biến ALLOW INTERRUPTIONS.
+## Quên mật khẩu tài khoản sinh viên phải làm sao?
+Dùng chức năng khôi phục mật khẩu tại trang đăng nhập chính thức. Nếu không nhận được hướng dẫn khôi phục hoặc mất quyền truy cập email trường, liên hệ bộ phận hỗ trợ công nghệ thông tin; không gửi mật khẩu cho người khác.
 
-## Function calling giúp gì cho voice agent?
-Function calling cho phép LLM gọi công cụ như tra cứu tài liệu, kiểm tra đơn hàng hay đặt lịch. Nhờ vậy câu trả lời dựa trên dữ liệu thật thay vì mô hình tự đoán, giảm hiện tượng bịa thông tin.
+## Wi-Fi trong campus bị lỗi thì báo ai?
+Kiểm tra thiết bị đã kết nối đúng mạng được hướng dẫn tại khu vực và thử đăng nhập lại. Nếu nhiều thiết bị vẫn không truy cập được, gửi yêu cầu cho bộ phận hỗ trợ công nghệ thông tin qua cổng hỗ trợ chính thức.
 
-## Pipecat là gì?
-Pipecat là framework mã nguồn mở bằng Python để xây dựng voice agent thời gian thực. Pipecat ghép các thành phần như transport, STT, LLM, TTS thành một pipeline và hỗ trợ nhiều nhà cung cấp dịch vụ khác nhau.
+## Không đăng nhập được hệ thống học tập thì xử lý thế nào?
+Kiểm tra tài khoản, kết nối mạng và thông báo bảo trì của hệ thống. Nếu lỗi vẫn còn, ghi lại tên hệ thống cùng thời điểm gặp lỗi rồi gửi yêu cầu đến bộ phận hỗ trợ công nghệ thông tin; không chia sẻ mật khẩu.
+
+## Tìm paper và sách chuyên ngành như thế nào?
+Bắt đầu từ thư viện điện tử hoặc các cơ sở dữ liệu mà trường cung cấp qua cổng thư viện. Dùng từ khoá chủ đề và kiểm tra quyền truy cập bằng tài khoản trường; thủ thư có thể hướng dẫn cách tìm nguồn phù hợp.
+
+## Mượn sách hoặc tài liệu thư viện cần gì?
+Tra cứu quy trình và điều kiện mượn trên cổng thư viện, sau đó dùng tài khoản sinh viên để kiểm tra quyền mượn. Số lượng được mượn và thời hạn phụ thuộc quy định hiện hành của thư viện.
+
+## Muốn gia hạn sách thư viện thì làm sao?
+Kiểm tra mục tài liệu đang mượn trong tài khoản thư viện và thực hiện gia hạn nếu hệ thống cho phép. Một số tài liệu có thể không gia hạn được; hãy xem hạn trả và quy định hiện hành trên cổng thư viện.
+
+## Đặt phòng học nhóm bằng cách nào?
+Kiểm tra hệ thống đặt phòng hoặc hướng dẫn của thư viện về không gian học tập. Chọn khung giờ còn trống và tuân thủ giới hạn sức chứa, thời lượng được hiển thị tại thời điểm đặt.
+
+## Cần nói chuyện với chuyên viên tư vấn tâm lý ở đâu?
+Sinh viên có thể tìm dịch vụ tư vấn và hỗ trợ qua các kênh chính thức dành cho sinh viên trên cổng thông tin. Nếu cần hỗ trợ khẩn cấp, liên hệ dịch vụ khẩn cấp tại địa phương hoặc người phụ trách trong khuôn viên ngay lập tức.
+
+## Báo sự cố an toàn trong khuôn viên cho ai?
+Trong trường hợp nguy hiểm tức thời, liên hệ lực lượng khẩn cấp tại địa phương và nhân viên an ninh trong khuôn viên. Với sự cố không khẩn cấp, gửi thông tin qua kênh báo cáo chính thức của trường.
+
+## Tìm câu lạc bộ và hoạt động sinh viên ở đâu?
+Theo dõi thông báo từ các kênh sinh viên chính thức và sự kiện được đăng trên cổng thông tin. Thông tin tuyển thành viên, lịch hoạt động và điều kiện tham gia do từng câu lạc bộ công bố.
+
+## Hỏi về học phí hoặc khoản phải nộp ở đâu?
+Kiểm tra thông báo tài chính cá nhân trên cổng thông tin sinh viên. Số tiền và hạn thanh toán phụ thuộc hồ sơ từng sinh viên; liên hệ bộ phận tài chính theo kênh chính thức nếu cần đối chiếu.
+
+## Trợ lý có thể cho biết lịch thi cá nhân không?
+Không. Lịch thi cá nhân phụ thuộc chương trình và được công bố trên hệ thống chính thức. Hãy đăng nhập cổng thông tin sinh viên để xem lịch của bạn hoặc liên hệ bộ phận học vụ.
+
+## Trợ lý có thể kiểm tra số dư học phí của tôi không?
+Không. Trợ lý không truy cập hồ sơ hay giao dịch cá nhân. Hãy đăng nhập hệ thống tài chính chính thức hoặc liên hệ bộ phận tài chính của trường.
