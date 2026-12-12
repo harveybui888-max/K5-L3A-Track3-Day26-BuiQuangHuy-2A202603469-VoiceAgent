@@ -6,7 +6,7 @@
 
 ```text
 Lệnh: python -m voice_agent.cli eval
-Retrieval accuracy: 100% (22/22)
+Retrieval accuracy: 100% (23/23)
 ```
 
 Kết quả này xác nhận truy hồi offline trên bộ eval hiện tại; không chứng minh agent thoại đầu-cuối đã chạy đúng.

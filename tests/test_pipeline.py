@@ -68,11 +68,15 @@ def test_tool_registers_on_llm(base_env):
     assert knowledge_tool_schema().name == SEARCH_KNOWLEDGE
 
 
-async def test_tool_handler_returns_result(base_env):
+async def test_tool_handler_returns_result(base_env, tmp_path):
+    import json
+
     from voice_agent.knowledge import KnowledgeBase
+    from voice_agent.transcript import TranscriptLogger
 
     cfg = load_config(base_env)
     kb = KnowledgeBase.from_file(cfg.knowledge_path)
+    transcript = TranscriptLogger("tool-test", tmp_path)
     captured = {}
 
     class Params:
@@ -82,8 +86,11 @@ async def test_tool_handler_returns_result(base_env):
         async def result_callback(result):
             captured.update(result)
 
-    await make_knowledge_handler(kb, cfg)(Params())
+    await make_knowledge_handler(kb, cfg, transcript)(Params())
     assert captured["found"] is True
+    event = json.loads(transcript.path.read_text(encoding="utf-8").splitlines()[0])
+    assert event["event"] == "knowledge_search"
+    assert event["query"] == "câu hỏi"
 
 
 def test_system_prompt_enforces_voice_and_grounding(base_env):
@@ -91,3 +98,4 @@ def test_system_prompt_enforces_voice_and_grounding(base_env):
     assert "Mai" in prompt
     assert SEARCH_KNOWLEDGE in prompt
     assert "markdown" in prompt
+    assert "thử lại đúng một lần" in prompt

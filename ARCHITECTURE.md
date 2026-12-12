@@ -46,7 +46,7 @@ Transcript thực của phiên demo có trong `logs/`: có lượt trả lời �
 | B | Đã chạy: VAD `0.6s`, model `gpt-4.1-mini`, max tokens `300` | Chưa đo đến âm thanh đầu tiên | Chưa có lượt ngắt trong 5 câu | 4/5 | Transcript `759268f3`; thời gian đến khi bot nói xong TB 11.598s, không phải latency. Câu học thuật bị từ chối nhầm; lần đầu STT nghe thành “tài liệu ảo thuật”. |
 | C | Đã chạy: VAD `0.2s`, model `gpt-4.1-mini`, max tokens `150` | Chưa đo đến âm thanh đầu tiên | Chưa có lượt ngắt trong 5 câu | 4/5 | Transcript `759268f3`; thời gian đến khi bot nói xong TB 10.648s, không phải latency. Câu tài liệu học thuật vẫn bị từ chối nhầm. |
 
-**Kết luận:** retrieval offline hiện đạt 22/22. Ba vòng thử cho thời gian từ lúc chốt lượt hỏi đến khi bot nói xong lần lượt là A `11.587s`, B `11.598s`, C `10.648s`; cấu hình C ngắn hơn khoảng `0.94s` so với A trong chỉ số này, với độ đúng 4/5 như hai cấu hình còn lại. Đây không phải latency đến âm thanh đầu tiên, do vậy chưa đủ để kết luận C giảm latency theo rubric. Cả ba lần đều từ chối nhầm câu về tài liệu học thuật; cần cải thiện retrieval rồi đo lại nếu muốn chọn cấu hình tối ưu.
+**Kết luận:** retrieval offline hiện đạt 23/23. Ba vòng thử cho thời gian từ lúc chốt lượt hỏi đến khi bot nói xong lần lượt là A `11.587s`, B `11.598s`, C `10.648s`; cấu hình C ngắn hơn khoảng `0.94s` so với A trong chỉ số này, với độ đúng 4/5 như hai cấu hình còn lại. Đây không phải latency đến âm thanh đầu tiên. Đã bổ sung retry bằng câu hỏi gốc và log truy vấn tool để điều tra lần chạy kế tiếp; TTFB cho A/B/C vẫn cần được đo bằng observer mới.
 
 ## 5. Chính sách lỗi
 
